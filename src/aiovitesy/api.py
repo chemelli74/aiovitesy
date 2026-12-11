@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Any, cast
 
-import orjson
+import meteorjson
 from aiohttp import ClientError
 
 from .const import (
@@ -640,8 +640,8 @@ def _numeric_value(value: object) -> float | None:
 def _decode_json(method: str, path: str, body: bytes) -> object:
     """Decode a JSON response body, raising on malformed payloads."""
     try:
-        result: object = orjson.loads(body)
-    except orjson.JSONDecodeError as err:
+        result: object = meteorjson.loads(body)
+    except meteorjson.JSONDecodeError as err:
         raise GenericResponseError(
             f"{method} {path}: invalid JSON response: {body.decode(errors='replace')}",
         ) from err

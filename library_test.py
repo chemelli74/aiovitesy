@@ -9,7 +9,7 @@ import sys
 from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
-import orjson
+import meteorjson
 from aiohttp import ClientSession
 from colorlog import ColoredFormatter
 
@@ -36,7 +36,7 @@ def get_arguments() -> tuple[ArgumentParser, Namespace]:
     if arguments.configfile and Path(arguments.configfile).exists():
         with Path(arguments.configfile).open() as config:
             arguments = parser.parse_args(
-                namespace=Namespace(**orjson.loads(config.read())),
+                namespace=Namespace(**meteorjson.loads(config.read())),
             )
 
     return parser, arguments
