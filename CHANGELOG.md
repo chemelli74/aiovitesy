@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.10 (2026-12-11)
+
+### Bug fixes
+
+- Replace orjson with meteorjson ([`7cd01c1`](https://github.com/chemelli74/aiovitesy/commit/7cd01c1f62ee59056994c73700ec3973807df744))
+
+
 ## v1.4.9 (2026-11-22)
 
 ### Bug fixes
