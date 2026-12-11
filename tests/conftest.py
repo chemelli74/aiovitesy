@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from http.cookies import SimpleCookie
 from typing import TYPE_CHECKING, Self, cast
 
-import orjson
+import meteorjson
 import pytest
 from yarl import URL
 
@@ -31,7 +31,7 @@ class FakeResponse:
     @classmethod
     def json_response(cls, payload: object, status: int = 200) -> FakeResponse:
         """Build a response carrying a JSON-encoded body."""
-        return cls(status=status, body=orjson.dumps(payload))
+        return cls(status=status, body=meteorjson.dumps(payload))
 
     async def __aenter__(self) -> Self:
         """Enter the async context, returning self."""

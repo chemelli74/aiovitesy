@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, ClassVar, Self
 
 import aiomqtt
-import orjson
+import meteorjson
 import pytest
 
 from aiovitesy.api import VitesyCertificate
@@ -35,7 +35,7 @@ SHADOW_TOPIC = f"$aws/things/{DEVICE_ID}/shadow"
 
 def _client_token_of(payload: bytes | None) -> str:
     """Extract the clientToken a publish() call actually sent."""
-    body: Any = orjson.loads(payload) if payload else {}
+    body: Any = meteorjson.loads(payload) if payload else {}
     token = body.get("clientToken")
     assert isinstance(token, str)
     return token
@@ -207,7 +207,7 @@ def _reply(iot_request: IotRequest, outcome: str, body: dict[str, Any]) -> FakeM
     """Build a broker reply on the request's accepted/rejected topic."""
     return FakeMessage(
         topic=f"{SHADOW_TOPIC}/{iot_request.operation}/{outcome}",
-        payload=orjson.dumps(body),
+        payload=meteorjson.dumps(body),
     )
 
 
@@ -274,7 +274,7 @@ def test_request_publishes_and_completes_on_accepted(
     ]
     topic, payload = client.published[0]
     assert topic == f"{SHADOW_TOPIC}/{iot_request.operation}"
-    body: Any = orjson.loads(payload or b"{}")
+    body: Any = meteorjson.loads(payload or b"{}")
     assert isinstance(body.pop("clientToken"), str)
     assert body == expected_body
 
@@ -341,7 +341,7 @@ def test_request_raises_on_rejected(
         pytest.param(
             lambda _iot_request: FakeMessage(
                 topic=f"{SHADOW_TOPIC}/update/delta",
-                payload=orjson.dumps({"state": {"mode": "eco"}}),
+                payload=meteorjson.dumps({"state": {"mode": "eco"}}),
             ),
             id="unrelated-topic",
         ),

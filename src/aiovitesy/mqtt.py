@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 import aiomqtt
 import certifi
-import orjson
+import meteorjson
 
 from .const import IOT_ENDPOINT, IOT_PORT, SHADOW_TIMEOUT
 from .exceptions import CannotConnect, GenericResponseError
@@ -123,8 +123,8 @@ async def _wait_for_shadow_response(
                     continue
                 payload = bytes(message.payload)
                 try:
-                    body: Any = orjson.loads(payload)
-                except orjson.JSONDecodeError:
+                    body: Any = meteorjson.loads(payload)
+                except meteorjson.JSONDecodeError:
                     continue
                 if (
                     not isinstance(body, dict)
@@ -157,7 +157,7 @@ async def get_shadow(
         await client.subscribe(f"{topic}/get/rejected")
         await client.publish(
             f"{topic}/get",
-            payload=orjson.dumps({"clientToken": client_token}),
+            payload=meteorjson.dumps({"clientToken": client_token}),
         )
         payload = await _wait_for_shadow_response(
             client,
@@ -169,7 +169,7 @@ async def get_shadow(
             ),
             timeout=timeout,
         )
-    result: Any = orjson.loads(payload)
+    result: Any = meteorjson.loads(payload)
     return cast("dict[str, Any]", result)
 
 
@@ -192,7 +192,7 @@ async def set_shadow_mode(
         await client.subscribe(f"{topic}/update/rejected")
         await client.publish(
             f"{topic}/update",
-            payload=orjson.dumps(
+            payload=meteorjson.dumps(
                 {"state": {"desired": {"mode": mode}}, "clientToken": client_token},
             ),
         )
