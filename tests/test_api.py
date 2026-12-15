@@ -528,8 +528,11 @@ def test_request_error_status(status: int, expected: type[Exception]) -> None:
         asyncio.run(api.get_devices())
 
 
-def test_request_retries_once_on_401_then_succeeds() -> None:
+def test_request_retries_once_on_401_then_succeeds(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
     """A 401 triggers a token refresh and a single retry, matching the app."""
+    caplog.set_level(logging.DEBUG, logger="aiovitesy")
     calls: list[int] = []
 
     def devices(_kwargs: dict[str, object]) -> FakeResponse:
@@ -559,6 +562,10 @@ def test_request_retries_once_on_401_then_succeeds() -> None:
     retry = session.requests[-1]
     assert cast("dict[str, str]", retry[2]["headers"])["Authorization"] == (
         "Bearer access-2"
+    )
+    assert (
+        'GET devices returned 401: {"error":{"status":401,"message":"Expired token"}}'
+        in caplog.messages
     )
 
 

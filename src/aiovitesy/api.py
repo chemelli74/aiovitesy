@@ -307,6 +307,16 @@ class VitesyApi:
             except ClientError as err:
                 raise CannotConnect(f"{method} {path} failed: {err}") from err
 
+            _LOGGER.debug(
+                "%s %s returned %s: %s",
+                method,
+                path,
+                status,
+                "<redacted>"
+                if path in REDACTED_PATHS
+                else body.decode(errors="replace"),
+            )
+
             if (
                 status == HTTPStatus.UNAUTHORIZED
                 and not refreshed
@@ -317,14 +327,6 @@ class VitesyApi:
                 refreshed = True
                 continue
             break
-
-        _LOGGER.debug(
-            "%s %s returned %s: %s",
-            method,
-            path,
-            status,
-            "<redacted>" if path in REDACTED_PATHS else body.decode(errors="replace"),
-        )
 
         if status not in (HTTPStatus.OK, HTTPStatus.NO_CONTENT):
             if status == HTTPStatus.UNAUTHORIZED:
