@@ -30,6 +30,7 @@ from .const import (
     DEFAULT_TOKEN_TTL,
     LOGIN_URL,
     OAUTH_HEADERS,
+    REDACTED_PATHS,
     SUPERSEDED_SENSORS,
     TOKEN_URL,
 )
@@ -139,7 +140,7 @@ class VitesyApi:
 
     async def login(self) -> None:
         """Run the OAuth2 PKCE flow and store the resulting tokens."""
-        _LOGGER.debug("Logging in to Vitesy Hub as %s", self.username)
+        _LOGGER.debug("Logging in to Vitesy Hub")
         verifier = self._generate_verifier()
         code = await self._get_auth_code(self._generate_challenge(verifier))
         await self._exchange_token(code, verifier)
@@ -316,6 +317,14 @@ class VitesyApi:
                 refreshed = True
                 continue
             break
+
+        _LOGGER.debug(
+            "%s %s returned %s: %s",
+            method,
+            path,
+            status,
+            "<redacted>" if path in REDACTED_PATHS else body.decode(errors="replace"),
+        )
 
         if status not in (HTTPStatus.OK, HTTPStatus.NO_CONTENT):
             if status == HTTPStatus.UNAUTHORIZED:

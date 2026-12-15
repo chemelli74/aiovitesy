@@ -56,3 +56,6 @@ PROGRAM_LEVELS = ("low", "mid", "high")
 # Sensors skipped when the device also has the preferred one of the same kind;
 # e.g. TD01TP is the compensated temperature, SN01TP the raw chip reading.
 SUPERSEDED_SENSORS = {"SN01TP": "TD01TP"}
+
+# API paths whose response bodies hold personal data or key material.
+REDACTED_PATHS = frozenset({"certificates", "users/me"})
