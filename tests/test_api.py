@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import hashlib
+import logging
 import time
 from http.cookies import SimpleCookie
 from typing import TYPE_CHECKING, Any, cast
@@ -124,8 +125,9 @@ def test_generate_challenge_is_sha256_of_verifier() -> None:
     assert VitesyApi._generate_challenge("verifier-value") == expected  # noqa: SLF001
 
 
-def test_login_success_stores_tokens() -> None:
+def test_login_success_stores_tokens(caplog: pytest.LogCaptureFixture) -> None:
     """A full login populates the access/refresh tokens and expiry."""
+    caplog.set_level(logging.DEBUG, logger="aiovitesy")
     session = make_session(*LOGIN_SUCCESS_ROUTES)
     api = make_api(session)
     seed_csrf_cookie(session)
@@ -152,6 +154,7 @@ def test_login_success_stores_tokens() -> None:
     login_data = cast("dict[str, str]", login_post[2]["data"])
     assert login_data["_csrf"] == "csrf-123"
     assert login_data["username"] == "user@example.com"
+    assert "user@example.com" not in caplog.text
 
 
 def test_login_missing_csrf_cookie() -> None:
@@ -525,8 +528,11 @@ def test_request_error_status(status: int, expected: type[Exception]) -> None:
         asyncio.run(api.get_devices())
 
 
-def test_request_retries_once_on_401_then_succeeds() -> None:
+def test_request_retries_once_on_401_then_succeeds(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
     """A 401 triggers a token refresh and a single retry, matching the app."""
+    caplog.set_level(logging.DEBUG, logger="aiovitesy")
     calls: list[int] = []
 
     def devices(_kwargs: dict[str, object]) -> FakeResponse:
@@ -556,6 +562,10 @@ def test_request_retries_once_on_401_then_succeeds() -> None:
     retry = session.requests[-1]
     assert cast("dict[str, str]", retry[2]["headers"])["Authorization"] == (
         "Bearer access-2"
+    )
+    assert (
+        'GET devices returned 401: {"error":{"status":401,"message":"Expired token"}}'
+        in caplog.messages
     )
 
 
@@ -864,6 +874,43 @@ def test_get_all_devices_fetches_program_catalogue_once_per_model() -> None:
     assert program_device_types == ["SHELFY-R1", "NATEDE-R1"]
     assert devices["AA:01"].programs == devices["AA:02"].programs
     assert devices["AA:01"].programs is not devices["AA:02"].programs
+
+
+def test_request_logs_response_bodies(caplog: pytest.LogCaptureFixture) -> None:
+    """Response bodies are logged, except those holding personal data or keys."""
+    caplog.set_level(logging.DEBUG, logger="aiovitesy")
+    session = make_session(
+        (
+            "GET",
+            "v1.api.vitesyhub.com/health",
+            FakeResponse(body=b'{"message":"OK"}'),
+        ),
+        (
+            "GET",
+            "v1.api.vitesyhub.com/users/me",
+            FakeResponse(body=b'{"id":"user-1","email":"a@b.c"}'),
+        ),
+        (
+            "GET",
+            "v1.api.vitesyhub.com/certificates",
+            FakeResponse(
+                body=(
+                    b'[{"certificate":"cert-pem","private_key":"key-pem",'
+                    b'"root_certificate":"root-pem"}]'
+                ),
+            ),
+        ),
+    )
+    api = logged_in_api(session)
+
+    asyncio.run(api.get_health())
+    asyncio.run(api.get_certificate())
+
+    assert 'GET health returned 200: {"message":"OK"}' in caplog.messages
+    assert "GET users/me returned 200: <redacted>" in caplog.messages
+    assert "GET certificates returned 200: <redacted>" in caplog.messages
+    assert "a@b.c" not in caplog.text
+    assert "key-pem" not in caplog.text
 
 
 def test_get_certificate_builds_expected_request_and_caches() -> None:
