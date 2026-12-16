@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.0 (2026-12-16)
+
+### Features
+
+- Log api response bodies at debug level ([`7db8b05`](https://github.com/chemelli74/aiovitesy/commit/7db8b05b24587772dfe4916bad9210aeb191df45))
+
+
 ## v1.4.10 (2026-12-11)
 
 ### Bug fixes
