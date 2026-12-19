@@ -1,0 +1,89 @@
+[
+  {
+    "id": "off",
+    "slug": "off",
+    "device_type": "NATEDE",
+    "icon": "https://s3.amazonaws.com/natede-icons/programs/off.png",
+    "preset": {
+      "mode": "off",
+      "status": 0
+    },
+    "name": "Off",
+    "description": "Turns off the fan and LEDs, but keeps on monitoring air quality."
+  },
+  {
+    "id": "auto",
+    "slug": "auto",
+    "device_type": "NATEDE",
+    "icon": "https://s3.amazonaws.com/natede-icons/programs/auto.png",
+    "preset": {
+      "mode": "auto",
+      "uv": null,
+      "fan": null,
+      "led": null,
+      "status": 1
+    },
+    "name": "Auto",
+    "description": "The air purifier turns on when it detects poor indoor air quality."
+  },
+  {
+    "id": "silence",
+    "slug": "flat",
+    "device_type": "NATEDE",
+    "icon": "https://s3.amazonaws.com/natede-icons/programs/silence.png",
+    "preset": {
+      "mode": "flat",
+      "uv": null,
+      "fan": null,
+      "led": null,
+      "status": 1
+    },
+    "name": "Silence",
+    "description": "The air purifier works at minimum power and cleans your air in the background."
+  },
+  {
+    "id": "standard",
+    "slug": "standard",
+    "device_type": "NATEDE",
+    "icon": "https://s3.amazonaws.com/natede-icons/programs/standard.png",
+    "preset": {
+      "mode": "standard",
+      "uv": null,
+      "fan": null,
+      "led": null,
+      "status": 1
+    },
+    "name": "Standard",
+    "description": "Normal power to maintain a good air quality over time."
+  },
+  {
+    "id": "performance",
+    "slug": "performance",
+    "device_type": "NATEDE",
+    "icon": "https://s3.amazonaws.com/natede-icons/programs/performance-2.png",
+    "preset": {
+      "mode": "performance",
+      "uv": null,
+      "fan": null,
+      "led": null,
+      "status": 1
+    },
+    "name": "Performance",
+    "description": "The air purifier uses its maximum power to immediately destroy pollutants."
+  },
+  {
+    "id": "custom",
+    "slug": "custom",
+    "device_type": "NATEDE",
+    "icon": "https://s3.amazonaws.com/natede-icons/programs/custom.png",
+    "preset": {
+      "mode": "custom",
+      "uv": null,
+      "fan": null,
+      "led": null,
+      "status": 1
+    },
+    "name": "Custom",
+    "description": "Choose your favourite settings according to your needs."
+  }
+]

@@ -30,6 +30,7 @@ from aiovitesy.exceptions import (
     GenericResponseError,
 )
 from tests.conftest import FakeResponse, FakeSession
+from tests.const import FIXTURES_DIR, TEST_NATEDE_ID, TEST_SHELFY_ID
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -783,14 +784,13 @@ def _devices_with_sensors(
 
 
 def test_get_all_devices_builds_readings_per_sensor_type() -> None:
-    """Readings skip hidden, unitless and superseded sensors, one per type."""
+    """Readings skip hidden and superseded sensors, one per type."""
     session = _devices_with_sensors(
         [
             _sensor("SN01TP-E0", "tmp", "°C"),
             _sensor("TD01TP-E0", "tmp", "°C"),
             _sensor("SN01HU-E0", "hum", "%"),
-            _sensor("TGS2602VA-N0", "voc", None),
-            _sensor("TGS8101VD-N0", "voc", "ppm"),
+            _sensor("CO01-N0", "co", None),
             _sensor("SY01DS-E0", "pm25", "μg/m³"),
             _sensor("SY02DS-E0", "pm25", "μg/m³"),
             _sensor("PRS01-SY", "prs", "Pa", hidden=True),
@@ -801,7 +801,6 @@ def test_get_all_devices_builds_readings_per_sensor_type() -> None:
             {"id": "SN01TP-E0", "value": {"avg": 30.5}},
             {"id": "TD01TP-E0", "value": {"avg": 21.25, "min": 21, "max": 22}},
             {"id": "SN01HU-E0", "value": 45},
-            {"id": "TGS8101VD-N0", "value": {"avg": 0.8}},
             {"id": "PRS01-SY", "value": {"avg": 101325}},
             "XX02-E0",
         ],
@@ -813,8 +812,58 @@ def test_get_all_devices_builds_readings_per_sensor_type() -> None:
     assert device.readings == {
         "tmp": VitesyReading("TD01TP-E0", "tmp", "°C", 21.25),
         "hum": VitesyReading("SN01HU-E0", "hum", "%", 45.0),
-        "voc": VitesyReading("TGS8101VD-N0", "voc", "ppm", 0.8),
+        "co": VitesyReading("CO01-N0", "co", "", None),
         "pm25": VitesyReading("SY01DS-E0", "pm25", "μg/m³", None),
+    }
+
+
+def test_get_all_devices_builds_readings_from_real_payloads() -> None:
+    """A Natede keeps its unitless VOC index, and a Shelfy skips hidden sensors."""
+    session = make_session(
+        (
+            "GET",
+            "v1.api.vitesyhub.com/devices?",
+            FakeResponse(body=(FIXTURES_DIR / "devices.json").read_bytes()),
+        ),
+        (
+            "GET",
+            "programs?device_type=NATEDE",
+            FakeResponse(body=(FIXTURES_DIR / "programs_natede.json").read_bytes()),
+        ),
+        (
+            "GET",
+            "programs?device_type=SHELFY",
+            FakeResponse(body=(FIXTURES_DIR / "programs_shelfy.json").read_bytes()),
+        ),
+        (
+            "GET",
+            f"measurements?device_id={TEST_NATEDE_ID}",
+            FakeResponse(
+                body=(FIXTURES_DIR / "measurements_natede.json").read_bytes(),
+            ),
+        ),
+        (
+            "GET",
+            f"measurements?device_id={TEST_SHELFY_ID}",
+            FakeResponse(
+                body=(FIXTURES_DIR / "measurements_shelfy.json").read_bytes(),
+            ),
+        ),
+    )
+    api = logged_in_api(session)
+
+    devices = asyncio.run(api.get_all_devices())
+
+    assert devices[TEST_NATEDE_ID].readings == {
+        "tmp": VitesyReading("TERMSTRTM-N0", "tmp", "°C", 31.9),
+        "hum": VitesyReading("TGS8101HU-N0", "hum", "%", 39.0),
+        "voc": VitesyReading("TGS2602VA-N0", "voc", "", 1.0),
+        "pm25": VitesyReading("PDSM010DS-N0", "pm25", "μg/m³", 12.1),
+        "co": VitesyReading("TGS5141CO-N0", "co", "ppm", 0.0),
+    }
+    assert devices[TEST_SHELFY_ID].readings == {
+        "tmp": VitesyReading("TMP01-SY", "tmp", "°C", 4.68),
+        "dot": VitesyReading("DOT-SY", "dot", "s", 176.0),
     }
 
 
