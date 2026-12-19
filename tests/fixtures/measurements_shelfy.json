@@ -1,0 +1,61 @@
+[
+  {
+    "id": "QUE6QkI6Q0M6MDA6MDA6MDItMTc5NzQ5MzY5NDAwMA",
+    "device_id": "AA:BB:CC:00:00:02",
+    "timestamp": "2026-12-17T18:48:14+11:00",
+    "duration": "PT0S",
+    "score": 0.6689777777777778,
+    "sensors_data": [
+      {
+        "id": "TMP01-SY",
+        "value": {
+          "avg": 4.68,
+          "max": 4.68,
+          "min": 4.68,
+          "sum": 4.68
+        }
+      },
+      {
+        "id": "DOC-SY",
+        "value": {
+          "avg": 15,
+          "max": 15,
+          "min": 15,
+          "sum": 15
+        }
+      },
+      {
+        "id": "DOT-SY",
+        "value": {
+          "avg": 176,
+          "max": 176,
+          "min": 176,
+          "sum": 176
+        }
+      }
+    ],
+    "status_data": [
+      {
+        "id": "battery",
+        "value": {
+          "avg": 63,
+          "max": 63,
+          "min": 63,
+          "sum": 63
+        }
+      },
+      {
+        "id": "charging",
+        "value": false
+      },
+      {
+        "id": "mode",
+        "value": "eco"
+      },
+      {
+        "id": "firmware",
+        "value": "1.1.3"
+      }
+    ]
+  }
+]

@@ -1,0 +1,611 @@
+[
+  {
+    "id": "AA:BB:CC:00:00:01",
+    "type": "NATEDE",
+    "model": "NT01A001_A",
+    "name": "Natede",
+    "firmware_version": "1.9.04",
+    "sensors": [
+      {
+        "ref": "TERMSTRTM-N0",
+        "data": {
+          "id": "TERMSTRTM-N0",
+          "sensor_id": "TERMSTRTM",
+          "type": "tmp",
+          "device_type": "NATEDE",
+          "unit": "°C",
+          "signal": "analog",
+          "hidden": false,
+          "range": {
+            "max": 85,
+            "min": -40
+          },
+          "thresholds": [
+            {
+              "score": 0,
+              "to": 12
+            },
+            {
+              "score": 0.25,
+              "from": 12,
+              "to": 16
+            },
+            {
+              "score": 0.5,
+              "from": 16,
+              "to": 19
+            },
+            {
+              "score": 0.75,
+              "from": 19,
+              "to": 22
+            },
+            {
+              "score": 1,
+              "from": 22,
+              "to": 26
+            },
+            {
+              "score": 0.75,
+              "from": 26,
+              "to": 28
+            },
+            {
+              "score": 0.5,
+              "from": 28,
+              "to": 30
+            },
+            {
+              "score": 0.25,
+              "from": 30,
+              "to": 32
+            },
+            {
+              "score": 0,
+              "from": 32
+            }
+          ],
+          "name": "Temperature"
+        }
+      },
+      {
+        "ref": "TGS8101HU-N0",
+        "data": {
+          "id": "TGS8101HU-N0",
+          "sensor_id": "TGS8101HU",
+          "type": "hum",
+          "device_type": "NATEDE",
+          "unit": "%",
+          "signal": "analog",
+          "hidden": false,
+          "range": {
+            "max": 100,
+            "min": 0
+          },
+          "thresholds": [
+            {
+              "score": 0,
+              "to": 15
+            },
+            {
+              "score": 0.25,
+              "from": 15,
+              "to": 20
+            },
+            {
+              "score": 0.5,
+              "from": 20,
+              "to": 35
+            },
+            {
+              "score": 0.75,
+              "from": 35,
+              "to": 40
+            },
+            {
+              "score": 1,
+              "from": 40,
+              "to": 50
+            },
+            {
+              "score": 0.75,
+              "from": 50,
+              "to": 60
+            },
+            {
+              "score": 0.5,
+              "from": 60,
+              "to": 65
+            },
+            {
+              "score": 0.25,
+              "from": 65,
+              "to": 80
+            },
+            {
+              "score": 0,
+              "from": 80
+            }
+          ],
+          "name": "Humidity"
+        }
+      },
+      {
+        "ref": "TGS2602VA-N0",
+        "data": {
+          "id": "TGS2602VA-N0",
+          "sensor_id": "TGS2602VA",
+          "type": "voc",
+          "device_type": "NATEDE",
+          "unit": "",
+          "signal": "digital",
+          "hidden": false,
+          "range": {
+            "max": 4,
+            "min": 0
+          },
+          "thresholds": [
+            {
+              "score": 1,
+              "to": 0.5
+            },
+            {
+              "score": 0.75,
+              "from": 0.5,
+              "to": 1.5
+            },
+            {
+              "score": 0.5,
+              "from": 1.5,
+              "to": 2.5
+            },
+            {
+              "score": 0.25,
+              "from": 2.5,
+              "to": 3.5
+            },
+            {
+              "score": 0,
+              "from": 3.5
+            }
+          ],
+          "name": "VOCs"
+        }
+      },
+      {
+        "ref": "PDSM010DS-N0",
+        "data": {
+          "id": "PDSM010DS-N0",
+          "sensor_id": "PDSM010DS",
+          "type": "pm25",
+          "device_type": "NATEDE",
+          "unit": "μg/m³",
+          "signal": "analog",
+          "hidden": false,
+          "range": {
+            "max": 300,
+            "min": 0
+          },
+          "thresholds": [
+            {
+              "score": 1,
+              "to": 8
+            },
+            {
+              "score": 0.75,
+              "from": 8,
+              "to": 22
+            },
+            {
+              "score": 0.5,
+              "from": 22,
+              "to": 37
+            },
+            {
+              "score": 0.25,
+              "from": 37,
+              "to": 52
+            },
+            {
+              "score": 0,
+              "from": 52
+            }
+          ],
+          "name": "PM2.5"
+        }
+      },
+      {
+        "ref": "TGS5141CO-N0",
+        "data": {
+          "id": "TGS5141CO-N0",
+          "sensor_id": "TGS5141CO",
+          "type": "co",
+          "device_type": "NATEDE",
+          "unit": "ppm",
+          "signal": "analog",
+          "hidden": false,
+          "range": {
+            "max": 5000,
+            "min": 0
+          },
+          "thresholds": [
+            {
+              "score": 1,
+              "to": 10
+            },
+            {
+              "score": 0.75,
+              "from": 10,
+              "to": 20
+            },
+            {
+              "score": 0.5,
+              "from": 20,
+              "to": 30
+            },
+            {
+              "score": 0.25,
+              "from": 30,
+              "to": 60
+            },
+            {
+              "score": 0,
+              "from": 60
+            }
+          ],
+          "name": "CO"
+        }
+      }
+    ],
+    "wifi_SSID": "REDACTED",
+    "connected": true,
+    "connection_model": "ALWAYS_ON",
+    "presence_timeout_ms": 1350000,
+    "standby": true,
+    "goal": {
+      "ref": "productivity",
+      "data": {
+        "id": "productivity",
+        "icon": "https://s3.amazonaws.com/natede-icons/goals/productivity.png",
+        "description": "To exploit your full potential and give the best of you in every situation",
+        "name": "Productivity"
+      }
+    },
+    "place": {
+      "ref": "00000000-0000-0000-0000-000000000001"
+    },
+    "plant": {
+      "ref": "spathiphyllum",
+      "data": {
+        "id": "spathiphyllum",
+        "icon": "https://natede-icons.s3.amazonaws.com/plants/spathiphyllum.png",
+        "rooms": ["living", "office"],
+        "pollutants": [
+          "benzene",
+          "formaldehyde",
+          "trichloroethylene",
+          "xylene-toluene",
+          "ammonia"
+        ],
+        "light_required": 0.4,
+        "experience_required": 0.4,
+        "water_required": 0.4,
+        "pet_friendly": false,
+        "description": "Spathiphyllum is a species of flowering plants in the family Araceae. It is an evergreen perennial native to tropical regions of the Americas and southeastern Asia. It is known as Spath or Peace Lilies.",
+        "name": "Spathiphyllum"
+      }
+    },
+    "program": {
+      "ref": "auto",
+      "data": {
+        "id": "auto",
+        "slug": "auto",
+        "device_type": "NATEDE",
+        "icon": "https://s3.amazonaws.com/natede-icons/programs/auto.png",
+        "preset": {
+          "mode": "auto",
+          "uv": null,
+          "fan": null,
+          "led": null,
+          "status": 1
+        },
+        "description": "The air purifier turns on when it detects poor indoor air quality.",
+        "name": "Auto"
+      }
+    },
+    "purifier": true,
+    "maintenance": {},
+    "complement": {
+      "plant": {
+        "ref": "spathiphyllum",
+        "data": {
+          "id": "spathiphyllum",
+          "icon": "https://natede-icons.s3.amazonaws.com/plants/spathiphyllum.png",
+          "rooms": ["living", "office"],
+          "pollutants": [
+            "benzene",
+            "formaldehyde",
+            "trichloroethylene",
+            "xylene-toluene",
+            "ammonia"
+          ],
+          "light_required": 0.4,
+          "experience_required": 0.4,
+          "water_required": 0.4,
+          "pet_friendly": false,
+          "description": "Spathiphyllum is a species of flowering plants in the family Araceae. It is an evergreen perennial native to tropical regions of the Americas and southeastern Asia. It is known as Spath or Peace Lilies.",
+          "name": "Spathiphyllum"
+        }
+      }
+    },
+    "created_at": "2021-10-13T07:51:59+00:00"
+  },
+  {
+    "id": "AA:BB:CC:00:00:02",
+    "type": "SHELFY",
+    "model": "SH00AA00",
+    "name": "Shelfy",
+    "firmware_version": "1.1.3",
+    "sensors": [
+      {
+        "ref": "TMP01-SY",
+        "data": {
+          "id": "TMP01-SY",
+          "sensor_id": "TMP01",
+          "type": "tmp",
+          "device_type": "SHELFY",
+          "unit": "°C",
+          "signal": "analog",
+          "hidden": false,
+          "range": {
+            "max": 85,
+            "min": -40
+          },
+          "thresholds": [
+            {
+              "score": 0,
+              "to": 1
+            },
+            {
+              "score": 0.25,
+              "from": 1,
+              "to": 2
+            },
+            {
+              "score": 0.5,
+              "from": 2,
+              "to": 3
+            },
+            {
+              "score": 0.75,
+              "from": 3,
+              "to": 4
+            },
+            {
+              "score": 1,
+              "from": 4,
+              "to": 6
+            },
+            {
+              "score": 0.75,
+              "from": 6,
+              "to": 8
+            },
+            {
+              "score": 0.5,
+              "from": 8,
+              "to": 10
+            },
+            {
+              "score": 0.25,
+              "from": 10,
+              "to": 14
+            },
+            {
+              "score": 0,
+              "from": 14
+            }
+          ],
+          "name": "Temperature"
+        }
+      },
+      {
+        "ref": "PRS01-SY",
+        "data": {
+          "id": "PRS01-SY",
+          "sensor_id": "PRS01",
+          "type": "prs",
+          "device_type": "SHELFY",
+          "unit": "Pa",
+          "signal": "analog",
+          "hidden": true,
+          "range": {
+            "max": 125000,
+            "min": 30000
+          },
+          "thresholds": [
+            {
+              "score": 0,
+              "to": 90000
+            },
+            {
+              "score": 0.25,
+              "from": 90000,
+              "to": 93000
+            },
+            {
+              "score": 0.5,
+              "from": 93000,
+              "to": 96000
+            },
+            {
+              "score": 0.75,
+              "from": 96000,
+              "to": 99000
+            },
+            {
+              "score": 1,
+              "from": 99000,
+              "to": 110000
+            },
+            {
+              "score": 0.75,
+              "from": 110000,
+              "to": 113000
+            },
+            {
+              "score": 0.5,
+              "from": 113000,
+              "to": 116000
+            },
+            {
+              "score": 0.25,
+              "from": 116000,
+              "to": 119000
+            },
+            {
+              "score": 0,
+              "from": 119000
+            }
+          ],
+          "name": "Pressure"
+        }
+      },
+      {
+        "ref": "DOC-SY",
+        "data": {
+          "id": "DOC-SY",
+          "sensor_id": "DOC",
+          "type": "doc",
+          "device_type": "SHELFY",
+          "unit": "s",
+          "signal": "digital",
+          "hidden": true,
+          "range": {
+            "max": 1000,
+            "min": 0
+          },
+          "thresholds": [
+            {
+              "score": 1,
+              "to": 6
+            },
+            {
+              "score": 0.75,
+              "from": 6,
+              "to": 12
+            },
+            {
+              "score": 0.5,
+              "from": 12,
+              "to": 18
+            },
+            {
+              "score": 0.25,
+              "from": 18,
+              "to": 24
+            },
+            {
+              "score": 0,
+              "from": 24
+            }
+          ],
+          "name": "Door Opening Time"
+        }
+      },
+      {
+        "ref": "DOT-SY",
+        "data": {
+          "id": "DOT-SY",
+          "sensor_id": "DOT",
+          "type": "dot",
+          "device_type": "SHELFY",
+          "unit": "s",
+          "signal": "digital",
+          "hidden": false,
+          "range": {
+            "max": 1000,
+            "min": 0
+          },
+          "thresholds": [
+            {
+              "score": 1,
+              "to": 60
+            },
+            {
+              "score": 0.75,
+              "from": 60,
+              "to": 120
+            },
+            {
+              "score": 0.5,
+              "from": 120,
+              "to": 180
+            },
+            {
+              "score": 0.25,
+              "from": 180,
+              "to": 240
+            },
+            {
+              "score": 0,
+              "from": 240
+            }
+          ],
+          "name": "Door Opening Time"
+        }
+      }
+    ],
+    "wifi_SSID": "REDACTED",
+    "connected": true,
+    "connection_model": "SLEEP_WAKE",
+    "presence_timeout_ms": 1350000,
+    "place": {
+      "ref": "00000000-0000-0000-0000-000000000002"
+    },
+    "program": {
+      "ref": "eco-s0",
+      "data": {
+        "id": "eco-s0",
+        "device_type": "SHELFY",
+        "icon": "https://s3.amazonaws.com/static.vitesy.com/programs/shelfy/eco.png",
+        "preset": {
+          "mode": "eco"
+        },
+        "metadata": {
+          "fan": "MID",
+          "power": "HIGH"
+        },
+        "name": "Eco",
+        "description": "Ideal for daily use, Shelfy optimises the battery consumption and purification performance."
+      }
+    },
+    "purifier": false,
+    "maintenance": {
+      "filter": {
+        "notification_date": "2026-12-29T12:30:30.763Z",
+        "device_id": "AA:BB:CC:00:00:02",
+        "period": "P30D",
+        "type": "filter",
+        "due_date": "2026-12-29T12:30:30.763Z"
+      },
+      "fridge": {
+        "notification_date": "2027-02-14T06:29:02.083Z",
+        "device_id": "AA:BB:CC:00:00:02",
+        "period": "P120D",
+        "type": "fridge",
+        "due_date": "2027-02-14T06:29:02.083Z"
+      }
+    },
+    "complement": {
+      "fridge_type": {
+        "ref": "multidoor"
+      }
+    },
+    "battery": {
+      "level": 63,
+      "charging": false
+    },
+    "created_at": "2024-01-17T11:18:55+00:00"
+  }
+]

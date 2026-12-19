@@ -50,7 +50,8 @@ class VitesyReading:
 
     ``sensor_type`` is Vitesy's sensor kind (``"tmp"``, ``"hum"``, ``"voc"``,
     ``"co2"``, ``"co"``, ``"pm25"``, ...), ``unit`` the unit the value is
-    reported in. ``value`` is ``None`` until the sensor has reported.
+    reported in, empty for a unitless index such as the Natede VOC level.
+    ``value`` is ``None`` until the sensor has reported.
     """
 
     sensor_id: str
@@ -597,8 +598,8 @@ def _build_readings(
 ) -> dict[str, VitesyReading]:
     """Return one reading per sensor type from a device's sensor definitions.
 
-    Hidden sensors and sensors without a unit are skipped, as are sensors
-    superseded by a preferred one on the same device (``SUPERSEDED_SENSORS``).
+    Hidden sensors are skipped, as are sensors superseded by a preferred one on
+    the same device (``SUPERSEDED_SENSORS``).
     """
     definitions = [
         data
@@ -608,7 +609,6 @@ def _build_readings(
         and not data.get("hidden")
         and data.get("id")
         and data.get("type")
-        and data.get("unit")
     ]
     present = {data.get("sensor_id") for data in definitions}
     values = {
@@ -633,7 +633,7 @@ def _build_readings(
         readings[sensor_type] = VitesyReading(
             sensor_id=str(data["id"]),
             sensor_type=sensor_type,
-            unit=str(data["unit"]),
+            unit=str(data.get("unit") or ""),
             value=_numeric_value(values.get(data["id"])),
         )
     return readings
