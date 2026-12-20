@@ -1,0 +1,44 @@
+[
+  {
+    "id": "eco-s0",
+    "device_type": "SHELFY",
+    "icon": "https://s3.amazonaws.com/static.vitesy.com/programs/shelfy/eco.png",
+    "preset": {
+      "mode": "eco"
+    },
+    "metadata": {
+      "fan": "MID",
+      "power": "HIGH"
+    },
+    "name": "Eco",
+    "description": "Ideal for daily use, Shelfy optimises the battery consumption and purification performance."
+  },
+  {
+    "id": "shelf-s0",
+    "device_type": "SHELFY",
+    "icon": "https://s3.amazonaws.com/static.vitesy.com/programs/shelfy/crisper.png",
+    "preset": {
+      "mode": "shelf"
+    },
+    "metadata": {
+      "fan": "LOW",
+      "power": "MID"
+    },
+    "name": "Crisper",
+    "description": "Set it when Shelfy is in the crisper drawer for fruit and vegetables."
+  },
+  {
+    "id": "performance-s0",
+    "device_type": "SHELFY",
+    "icon": "https://s3.amazonaws.com/static.vitesy.com/programs/shelfy/performance.png",
+    "preset": {
+      "mode": "boost"
+    },
+    "metadata": {
+      "fan": "HIGH",
+      "power": "LOW"
+    },
+    "name": "Performance",
+    "description": "Designed for a temporary and intensive action."
+  }
+]
