@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.1 (2026-12-20)
+
+### Bug fixes
+
+- Keep sensor readings reported without a unit ([`5e72b0d`](https://github.com/chemelli74/aiovitesy/commit/5e72b0d0652c59cef8cc00e8ab8d6010a46ed9a0))
+
+
 ## v1.5.0 (2026-12-16)
 
 ### Features
