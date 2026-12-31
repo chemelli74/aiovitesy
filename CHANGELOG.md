@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.5.2 (2026-12-31)
+
+### Bug fixes
+
+- Update dependency @commitlint/config-conventional to ^21.3.0 ([`f3f33cf`](https://github.com/chemelli74/aiovitesy/commit/f3f33cf8b9c556963f8d34b5f940ef1a02fa756c))
+
+
+### Build system
+
+- Keep devcontainer-lock.json up to date ([`dc74dac`](https://github.com/chemelli74/aiovitesy/commit/dc74dac24d7246f9f89011e283df2f78253b2b20))
+- Bump npm ranges along with the lock file ([`1b2699d`](https://github.com/chemelli74/aiovitesy/commit/1b2699d119120bb7cd995b1f6c3ccc3bfa7544d5))
+- Add lower bounds to all dependencies ([`4c65e5f`](https://github.com/chemelli74/aiovitesy/commit/4c65e5f78dec631c3b9715f3826c32751a02d28f))
+
+
 ## v1.5.1 (2026-12-20)
 
 ### Bug fixes
